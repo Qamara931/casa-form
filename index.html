@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1eb">
+<title>CASA FORM — Objects for Living</title>
+<style>
+:root{--bg:#f5f1eb;--ink:#282720;--muted:#77736a;--line:#dcd6cc;--accent:#8c7359;--white:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.announcement{text-align:center;background:#292821;color:#f8f4ec;padding:10px;font-size:10px;letter-spacing:2px}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:15px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:5px}
+.logo small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:4px;text-align:center;margin-top:5px}
+.nav{display:flex;gap:23px;font-size:11px;letter-spacing:1px}
+.header-actions{display:flex;gap:14px;align-items:center}
+.text-btn{border:0;background:none;font-size:12px}
+.hero{padding:48px 5% 55px;display:grid;grid-template-columns:1fr 1.05fr;gap:35px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(43px,6.5vw,82px);line-height:.99;letter-spacing:-3px;margin:22px 0}
+.hero h1 em{font-weight:400;color:var(--accent)}
+.hero p{font-size:13px;line-height:1.9;color:var(--muted);max-width:360px}
+.primary{background:var(--ink);color:white;border:1px solid var(--ink);padding:15px 23px;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-top:15px}
+.primary:hover{background:var(--accent);border-color:var(--accent)}
+.hero-image{position:relative;min-height:390px;background:#e4ddd2;overflow:hidden}
+.hero-image img{width:100%;height:100%;min-height:390px;position:absolute;inset:0;object-fit:cover}
+.image-caption{position:absolute;bottom:15px;left:15px;background:var(--white);padding:12px 16px;font-size:10px;letter-spacing:1px}
+.trust{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:22px 5%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;letter-spacing:1px;color:var(--muted)}
+.section{padding:65px 5%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.section h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,45px);margin:10px 0 0}
+.section-head p{font-size:11px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{position:relative;height:220px;overflow:hidden;background:#e3dbd0}
+.category img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.category:hover img{transform:scale(1.04)}
+.category span{position:absolute;bottom:0;left:0;right:0;padding:17px 12px;color:white;font-family:Georgia,serif;font-size:22px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.catalog{background:var(--white)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.toolbar input,.toolbar select{background:transparent;border:1px solid var(--line);padding:12px;font-size:12px;color:var(--ink);min-width:145px}
+.toolbar input{flex:1;min-width:170px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:27px 15px}
+.product-image{position:relative;background:#eee8df;aspect-ratio:4/5;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.product-card:hover .product-image img{transform:scale(1.035)}
+.tag{position:absolute;top:12px;left:12px;background:var(--white);padding:7px 9px;font-size:9px;letter-spacing:1px}
+.heart{position:absolute;top:9px;right:9px;width:34px;height:34px;border:0;border-radius:50%;background:var(--white);font-size:18px}
+.product-info{padding:13px 1px}
+.product-type{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.product-name{font-family:Georgia,serif;font-size:18px;margin:8px 0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px}
+.add{border:1px solid var(--line);background:transparent;padding:9px 11px;font-size:10px}
+.add:hover{background:var(--ink);color:white}
+.empty{padding:30px 0;color:var(--muted);font-size:13px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story img{width:100%;max-height:430px;object-fit:cover}
+.story h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.08}
+.story p{font-size:13px;line-height:2;color:var(--muted)}
+.newsletter{padding:60px 5%;background:#e8e0d5;text-align:center}
+.newsletter h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:12px 0}
+.newsletter p{font-size:12px;color:var(--muted)}
+.newsletter form{display:flex;max-width:420px;margin:25px auto 0}
+.newsletter input{min-width:0;flex:1;padding:14px;border:1px solid var(--line);background:var(--white)}
+.newsletter button{margin:0}
+footer{padding:35px 5%;background:#292821;color:#f5f1eb}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{font-size:22px}
+footer p{font-size:11px;line-height:1.8;color:#c8c1b6}
+.overlay{position:fixed;inset:0;background:#0007;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:var(--white);padding:25px;overflow:auto;transform:translateX(100%);transition:transform .25s}
+.overlay.open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.drawer-head h2{font-family:Georgia,serif;font-weight:400}
+.close{border:0;background:none;font-size:25px}
+.cart-item{display:grid;grid-template-columns:85px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item img{width:85px;height:95px;object-fit:cover}
+.cart-item strong{font-family:Georgia,serif;font-weight:400}
+.cart-item p{font-size:12px;color:var(--muted)}
+.quantity{display:flex;gap:10px;align-items:center;margin-top:10px}
+.quantity button{background:none;border:1px solid var(--line);width:27px;height:27px}
+.remove{border:0;background:none;color:var(--muted);font-size:11px}
+.cart-total{display:flex;justify-content:space-between;margin-top:24px;font-size:14px}
+.notice{font-size:11px;color:var(--muted);line-height:1.8;margin:15px 0}
+.checkout{width:100%;margin-top:5px}
+dialog{border:0;background:var(--white);color:var(--ink);padding:0;width:min(700px,94vw);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#0008}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr}
+.modal-inner img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.modal-content{padding:25px}
+.modal-content h2{font-family:Georgia,serif;font-weight:400;font-size:32px}
+.modal-content p{font-size:13px;line-height:1.8;color:var(--muted)}
+@media(max-width:750px){header{padding:17px 4%;flex-wrap:wrap}.logo{font-size:22px}.nav{order:3;width:100%;justify-content:center;gap:20px;padding-top:12px;border-top:1px solid var(--line);font-size:10px}.hero{grid-template-columns:1fr;padding-top:35px;gap:25px}.hero-image,.hero-image img{min-height:300px}.trust{justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{height:190px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.section{padding:45px 4%}.story{grid-template-columns:1fr;gap:20px}.section-head{align-items:start;flex-direction:column}.modal-inner{grid-template-columns:1fr}.modal-inner img{height:260px;min-height:0}.modal-content{padding:20px}}
+@media(min-width:751px) and (max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="announcement">THOUGHTFUL OBJECTS · TIMELESS SPACES · WORLDWIDE INSPIRATION</div>
+<header>
+<a class="logo" href="#">CASA FORM<small>OBJECTS FOR LIVING</small></a>
+<nav class="nav"><a href="#shop">SHOP ALL</a><a href="#categories">COLLECTIONS</a><a href="#story">OUR PHILOSOPHY</a></nav>
+<div class="header-actions"><button class="text-btn" id="languageBtn">عربي</button><button class="text-btn" id="cartOpen">BAG (<span id="cartCount">0</span>)</button></div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">THE ART OF SLOW LIVING</div>
+<h1>Make room<br>for <em>living.</em></h1>
+<p>Thoughtfully selected furniture and everyday objects that bring warmth, intention and quiet beauty into your home.</p>
+<a class="primary" href="#shop">EXPLORE THE COLLECTION</a>
+</div>
+<div class="hero-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm, thoughtfully styled contemporary living room"><div class="image-caption">THE WARM MINIMALISM EDIT · 01</div></div>
+</section>
+<div class="trust"><span>DESIGNED FOR EVERYDAY LIVING</span><span>TIMELESS BY NATURE</span><span>DETAILS THAT MATTER</span></div>
+<section class="section" id="categories">
+<div class="section-head"><div><div class="eyebrow">FIND YOUR FEELING</div><h2>Explore by category</h2></div><p>Pieces for every corner of home.</p></div>
+<div class="categories">
+<a class="category" href="#shop" data-category="Furniture"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Sofa"><span>Furniture</span></a>
+<a class="category" href="#shop" data-category="Lighting"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" alt="Lighting"><span>Lighting</span></a>
+<a class="category" href="#shop" data-category="Decor"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=600&q=80" alt="Home decor"><span>Objects & Decor</span></a>
+<a class="category" href="#shop" data-category="Textiles"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Interior textiles"><span>Textiles</span></a>
+</div>
+</section>
+<section class="section catalog" id="shop">
+<div class="section-head"><div><div class="eyebrow">THE CASA EDIT</div><h2>Considered essentials</h2></div><p id="resultCount">Our curated collection</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search the collection..." aria-label="Search products"><select id="categoryFilter" aria-label="Filter category"><option value="All">All categories</option><option>Furniture</option><option>Lighting</option><option>Decor</option><option>Textiles</option></select><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
+<div class="products" id="products"></div>
+</section>
+<section class="section" id="story">
+<div class="story"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Natural textures in a calm interior"><div><div class="eyebrow">A HOME, MORE YOU</div><h2>Less noise.<br>More meaning.</h2><p>We believe the spaces we live in shape the way we feel. CASA FORM is a concept store built around natural textures, thoughtful forms and pieces made to belong.</p><p>From the first morning light to the last quiet moment of the day, make your space a reflection of what matters.</p><a class="primary" href="#shop">DISCOVER OUR EDIT</a></div></div>
+</section>
+<section class="newsletter"><div class="eyebrow">A LITTLE MORE INSPIRATION</div><h2>Notes from home.</h2><p>New collections, considered spaces and stories worth keeping.</p><form id="newsletter"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button class="primary" type="submit">SIGN ME UP</button></form><p id="newsletterMsg" role="status"></p></section>
+</main>
+<footer><div class="footer-row"><a class="logo" href="#">CASA FORM<small>OBJECTS FOR LIVING</small></a><p>Thoughtful living, one detail at a time.<br>© <span id="year"></span> CASA FORM · CONCEPT STORE</p><p><a href="#shop">Shop</a> &nbsp;·&nbsp; <a href="#categories">Collections</a> &nbsp;·&nbsp; <a href="#story">Our story</a></p></div><p>Portfolio concept. Product imagery and prices are illustrative; no real orders are processed.</p></footer>
+<div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"><div class="drawer-head"><h2>Your bag (<span id="drawerCount">0</span>)</h2><button class="close" id="cartClose" aria-label="Close bag">×</button></div><div id="cartItems"></div><div id="cartSummary"></div></aside></div>
+<dialog id="productDialog"><div class="modal-inner"><img id="modalImage" src="" alt=""><div class="modal-content"><button class="close" id="modalClose" style="float:right" aria-label="Close product">×</button><div class="eyebrow" id="modalCategory"></div><h2 id="modalName"></h2><strong id="modalPrice"></strong><p id="modalDescription"></p><button class="primary" id="modalAdd">ADD TO BAG</button></div></div></dialog>
+<script>
+const productsData=[
+{id:1,name:"The Sunday Sofa",category:"Furniture",price:1290,image:"photo-1555041469-a586c61ea9bc",tag:"BESTSELLER",description:"A welcoming silhouette with generous proportions, designed for slow afternoons and long conversations."},
+{id:2,name:"Forma Lounge Chair",category:"Furniture",price:680,image:"photo-1567538096630-e0c55bd6374c",tag:"NEW",description:"An expressive accent chair balancing sculptural form with everyday comfort."},
+{id:3,name:"Oakline Side Table",category:"Furniture",price:240,image:"photo-1499933374294-4584851497cc",tag:"",description:"A versatile side table with a clean profile and warm natural character."},
+{id:4,name:"The Gather Dining Table",category:"Furniture",price:890,image:"photo-1617806118233-18e1de247200",tag:"",description:"A considered centrepiece for shared meals, slow mornings and everyday rituals."},
+{id:5,name:"Arc Floor Lamp",category:"Lighting",price:320,image:"photo-1507473885765-e6ed057f782c",tag:"",description:"Soft ambient light and a graceful profile for reading corners and quiet evenings."},
+{id:6,name:"Sculpture Table Lamp",category:"Lighting",price:185,image:"photo-1507473885765-e6ed057f782c",tag:"NEW",description:"A sculptural lighting accent that brings a warm glow to a bedside or console."},
+{id:7,name:"Luna Pendant",category:"Lighting",price:265,image:"photo-1543198126-a8ad8e47fb22",tag:"",description:"A refined pendant designed to make ordinary moments feel considered."},
+{id:8,name:"Soft Glow Wall Light",category:"Lighting",price:145,image:"photo-1507473885765-e6ed057f782c",tag:"",description:"An understated wall light for a calm, layered lighting scheme."},
+{id:9,name:"Still Life Vase",category:"Decor",price:68,image:"photo-1578500494198-246f612d3b3d",tag:"",description:"A simple decorative vessel for branches, dried stems or a quiet shelf moment."},
+{id:10,name:"Pebble Ceramic Set",category:"Decor",price:54,image:"photo-1490312278390-ab64016e0aa9",tag:"",description:"Sculptural ceramic forms that bring subtle texture to your everyday spaces."},
+{id:11,name:"Form Object No. 02",category:"Decor",price:95,image:"photo-1578749556568-bc2c40e68b61",tag:"LIMITED",description:"A small statement object with an organic form and a timeless material palette."},
+{id:12,name:"Stoneware Bowl",category:"Decor",price:42,image:"photo-1578500494198-246f612d3b3d",tag:"",description:"An everyday object for an entryway, table or carefully styled shelf."},
+{id:13,name:"Linen Cushion Cover",category:"Textiles",price:48,image:"photo-1584100936595-c0654b55a2e2",tag:"",description:"A tactile linen cushion cover for adding natural softness to a favourite chair."},
+{id:14,name:"The Everyday Throw",category:"Textiles",price:110,image:"photo-1616486338812-3dadae4b4ace",tag:"BESTSELLER",description:"A generous, layerable throw for relaxed evenings and softly textured interiors."},
+{id:15,name:"Woven Area Rug",category:"Textiles",price:390,image:"photo-1600166898405-da9535204843",tag:"",description:"A grounding textile that gives living spaces warmth, structure and softness."},
+{id:16,name:"Washed Linen Sheet Set",category:"Textiles",price:175,image:"photo-1631049307264-da0ec9d70304",tag:"",description:"Relaxed bedding designed for breathable comfort and a naturally lived-in look."},
+{id:17,name:"Lowline Media Console",category:"Furniture",price:760,image:"photo-1600210492486-724fe5c67fb0",tag:"",description:"A clean-lined storage piece for considered living rooms and everyday essentials."},
+{id:18,name:"The Reading Chair",category:"Furniture",price:540,image:"photo-1567538096630-e0c55bd6374c",tag:"",description:"A quiet retreat with inviting proportions for books, tea and unhurried moments."},
+{id:19,name:"Petal Pendant Light",category:"Lighting",price:210,image:"photo-1543198126-a8ad8e47fb22",tag:"",description:"A softly sculptural pendant that adds a focal point without overwhelming a room."},
+{id:20,name:"Travertine Tray",category:"Decor",price:72,image:"photo-1490312278390-ab64016e0aa9",tag:"",description:"A natural-looking decorative tray for keeping small daily essentials together."},
+{id:21,name:"Organic Mirror",category:"Decor",price:230,image:"photo-1618221195710-dd6b41faaea6",tag:"NEW",description:"An organic silhouette that brings depth and a considered finishing touch."},
+{id:22,name:"Textured Table Runner",category:"Textiles",price:38,image:"photo-1600210492486-724fe5c67fb0",tag:"",description:"A simple textile layer for everyday meals and special gatherings alike."},
+{id:23,name:"Oak Bench",category:"Furniture",price:350,image:"photo-1505693416388-ac5ce068fe85",tag:"",description:"A versatile bench for entryways, dining spaces or a bedroom's end."},
+{id:24,name:"Hand-finished Candle Holder",category:"Decor",price:36,image:"photo-1490312278390-ab64016e0aa9",tag:"",description:"A small finishing detail for dinner tables, shelves and evening rituals."}
+];
+const money=n=>"$"+n.toLocaleString("en-US");
+const photo=(id,w=700)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+let cart={};let favorites=new Set();let currentProduct=null;
+const $=id=>document.getElementById(id);
+function renderProducts(){
+let list=productsData.filter(p=>(($("categoryFilter").value==="All")||p.category===$("categoryFilter").value)&&(`${p.name} ${p.category} ${p.description}`.toLowerCase().includes($("search").value.trim().toLowerCase())));
+const sort=$("sort").value;
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+$("resultCount").textContent=`${list.length} considered pieces`;
+$("products").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image" data-open="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}"><img loading="lazy" src="${photo(p.image)}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<button class="heart" data-fav="${p.id}" aria-label="Toggle favorite">${favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><div class="product-type">${p.category}</div><div class="product-name">${p.name}</div><div class="product-bottom"><strong>${money(p.price)}</strong><button class="add" data-add="${p.id}">+ ADD</button></div></div></article>`).join(""):`<p class="empty">No pieces found. Try another search.</p>`;
+}
+function countCart(){return Object.values(cart).reduce((s,q)=>s+q,0)}
+function renderCart(){
+$("cartCount").textContent=countCart();$("drawerCount").textContent=countCart();
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
+$("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=productsData.find(x=>x.id===Number(id));return `<div class="cart-item"><img src="${photo(p.image,220)}" alt="${p.name}"><div><strong>${p.name}</strong><p>${money(p.price)}</p><div class="quantity"><button data-change="${id}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-change="${id}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):`<p class="empty">Your bag is waiting for something lovely.</p>`;
+const total=entries.reduce((s,[id,q])=>s+productsData.find(p=>p.id===Number(id)).price*q,0);
+$("cartSummary").innerHTML=entries.length?`<div class="cart-total"><span>Subtotal</span><strong>${money(total)}</strong></div><p class="notice">This is a portfolio demonstration. No real payment or order will be made.</p><button class="primary checkout" id="demoCheckout">CONTINUE (DEMO ONLY)</button>`:"";
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();openCart()}
+function openCart(){$("cartOverlay").classList.add("open");$("cartOverlay").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeCart(){$("cartOverlay").classList.remove("open");$("cartOverlay").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function openProduct(id){const p=productsData.find(x=>x.id===Number(id));if(!p)return;currentProduct=p;$("modalImage").src=photo(p.image,800);$("modalImage").alt=p.name;$("modalCategory").textContent=p.category;$("modalName").textContent=p.name;$("modalPrice").textContent=money(p.price);$("modalDescription").textContent=p.description;$("productDialog").showModal()}
+$("products").addEventListener("click",e=>{const add=e.target.closest("[data-add]");const fav=e.target.closest("[data-fav]");const open=e.target.closest("[data-open]");if(add){e.stopPropagation();addToCart(Number(add.dataset.add))}else if(fav){e.stopPropagation();const id=Number(fav.dataset.fav);favorites.has(id)?favorites.delete(id):favorites.add(id);renderProducts()}else if(open)openProduct(open.dataset.open)});
+$("products").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();openProduct(e.target.dataset.open)}});
+$("categoryFilter").addEventListener("change",renderProducts);$("sort").addEventListener("change",renderProducts);$("search").addEventListener("input",renderProducts);
+document.querySelectorAll("[data-category]").forEach(el=>el.addEventListener("click",()=>{$("categoryFilter").value=el.dataset.category;renderProducts()}));
+$("cartOpen").addEventListener("click",openCart);$("cartClose").addEventListener("click",closeCart);
+$("cartOverlay").addEventListener("click",e=>{if(e.target===$("cartOverlay"))closeCart()});
+$("cartItems").addEventListener("click",e=>{const change=e.target.closest("[data-change]");const remove=e.target.closest("[data-remove]");if(change){const id=change.dataset.change;cart[id]=Math.max(0,(cart[id]||0)+Number(change.dataset.delta));if(!cart[id])delete cart[id];renderCart()}if(remove){delete cart[remove.dataset.remove];renderCart()}});
+$("cartSummary").addEventListener("click",e=>{if(e.target.id==="demoCheckout")alert("Thank you for exploring CASA FORM! This is a portfolio demo; checkout and real payments are not enabled.")});
+$("modalClose").addEventListener("click",()=>$("productDialog").close());
+$("modalAdd").addEventListener("click",()=>{if(currentProduct){const id=currentProduct.id;$("productDialog").close();addToCart(id)}});
+$("productDialog").addEventListener("click",e=>{if(e.target===$("productDialog"))$("productDialog").close()});
+$("newsletter").addEventListener("submit",e=>{e.preventDefault();$("newsletterMsg").textContent="Thank you! This demo does not store email subscriptions.";e.target.reset()});
+$("year").textContent=new Date().getFullYear();
+let arabic=false;
+$("languageBtn").addEventListener("click",()=>{arabic=!arabic;document.documentElement.lang=arabic?"ar":"en";document.documentElement.dir=arabic?"rtl":"ltr";$("languageBtn").textContent=arabic?"English":"عربي";document.querySelector(".hero h1").innerHTML=arabic?"مساحة<br>لـ<em>حياتك.</em>":"Make room<br>for <em>living.</em>";document.querySelector(".hero .eyebrow").textContent=arabic?"فن الحياة الهادئة":"THE ART OF SLOW LIVING";document.querySelector(".hero p").textContent=arabic?"أثاث وقطع يومية مختارة بعناية لتضيف الدفء والجمال الهادئ إلى منزلك.":"Thoughtfully selected furniture and everyday objects that bring warmth, intention and quiet beauty into your home.";document.querySelector(".hero .primary").textContent=arabic?"اكتشفي المجموعة":"EXPLORE THE COLLECTION";document.querySelector(".nav").innerHTML=arabic?'<a href="#shop">تسوقي</a><a href="#categories">المجموعات</a><a href="#story">قصتنا</a>':'<a href="#shop">SHOP ALL</a><a href="#categories">COLLECTIONS</a><a href="#story">OUR PHILOSOPHY</a>';document.querySelector(".section-head h2").textContent=arabic?"اكتشفي حسب الفئة":"Explore by category";document.querySelector("#search").placeholder=arabic?"ابحثي في المجموعة...":"Search the collection...";});
+renderProducts();renderCart();
+</script>
+</body>
+</html>
