@@ -1,14 +1,1171 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>CASA FORM</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="CASA FORM — أشياء مختارة للحياة اليومية. أثاث وديكور المنزل.">
+  <title>CASA FORM — Objects for Living</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --paper: #fffefa;
+      --ink: #292923;
+      --muted: #858176;
+      --line: #e5e1d8;
+      --accent: #77785d;
+      --soft: #ece9e0;
+      --shadow: 0 12px 35px #2929230d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Tajawal", sans-serif;
+      transition: background .25s, color .25s;
+    }
+
+    body.dark {
+      --bg: #191a17;
+      --paper: #23241f;
+      --ink: #f1eee5;
+      --muted: #aaa79b;
+      --line: #3b3c34;
+      --accent: #c0c0a0;
+      --soft: #303129;
+      --shadow: 0 12px 35px #0002;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container { width: min(1200px, 91%); margin-inline: auto; }
+
+    .announcement {
+      padding: 10px 15px;
+      background: var(--ink);
+      color: var(--bg);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { line-height: 1; }
+    .brand-name {
+      font: 600 27px "Playfair Display", serif;
+      letter-spacing: 2px;
+      direction: ltr;
+    }
+
+    .brand-sub {
+      margin-top: 7px;
+      color: var(--muted);
+      font: 9px "DM Sans", sans-serif;
+      letter-spacing: 3px;
+      direction: ltr;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      min-width: 39px;
+      height: 39px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      display: inline-grid;
+      place-items: center;
+      padding: 0 9px;
+    }
+
+    .icon-btn:hover { background: var(--soft); }
+    .language-btn { border-radius: 22px; font-size: 12px; }
+    .cart-count { font-size: 11px; margin-inline-start: 3px; }
+
+    .hero {
+      padding: 35px 0 65px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font: 11px "DM Sans", sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 22px 0;
+      font-size: clamp(38px, 5.2vw, 66px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -.7px;
+    }
+
+    .hero h1 em {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    .primary-btn, .secondary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 12px 23px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .primary-btn:hover { opacity: .83; }
+    .secondary-btn { background: transparent; color: var(--ink); }
+    .secondary-btn:hover { background: var(--soft); }
+
+    .hero .primary-btn { margin-top: 18px; }
+
+    .hero-image {
+      position: relative;
+      height: clamp(320px, 43vw, 510px);
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image-label {
+      position: absolute;
+      inset-inline-start: 18px;
+      bottom: 18px;
+      background: var(--paper);
+      padding: 13px 18px;
+      font-size: 12px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--line);
+      padding: 24px 0;
+      gap: 15px;
+    }
+
+    .benefit { text-align: center; }
+    .benefit strong { display: block; font-size: 14px; font-weight: 600; }
+    .benefit span { color: var(--muted); font-size: 12px; display: block; margin-top: 7px; }
+
+    .section { padding: 75px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin: 9px 0 0;
+      font-size: clamp(27px, 4vw, 40px);
+      font-weight: 500;
+    }
+
+    .section-heading p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .category-list { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .category-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .category-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      min-height: 40px;
+      padding-inline: 12px;
+      min-width: 190px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px;
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 35px 20px;
+    }
+
+    .product-card { min-width: 0; }
+
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.8;
+      background: var(--soft);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .product-card:hover .product-image img { transform: scale(1.035); }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      padding: 6px 9px;
+      background: var(--paper);
+      font-size: 10px;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      border: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .favorite-btn.active { color: #a44f47; }
+
+    .product-info { padding-top: 14px; }
+    .product-category { color: var(--muted); font-size: 11px; }
+    .product-name { margin: 7px 0; font-size: 16px; font-weight: 500; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-price { font: 600 14px "DM Sans", sans-serif; direction: ltr; }
+    .add-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 11px;
+      font-size: 11px;
+    }
+    .add-btn:hover { background: var(--ink); color: var(--bg); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 15px;
+      color: var(--muted);
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--soft);
+    }
+
+    .story-image { min-height: 350px; }
+    .story-image img { width: 100%; height: 100%; object-fit: cover; }
+    .story-content { padding: clamp(25px, 5vw, 65px); align-self: center; }
+    .story-content h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 500; line-height: 1.4; margin: 17px 0; }
+    .story-content p { color: var(--muted); line-height: 2.1; font-size: 14px; margin-bottom: 25px; }
+
+    footer { border-top: 1px solid var(--line); padding: 45px 0 25px; }
+    .footer-top { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+    .footer-note { color: var(--muted); max-width: 320px; font-size: 13px; line-height: 2; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; }
+    .footer-bottom { margin-top: 35px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-size: 11px; flex-wrap: wrap; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: #0007;
+      opacity: 0;
+      visibility: hidden;
+      transition: .2s;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    .cart-panel {
+      position: fixed;
+      z-index: 31;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(430px, 100%);
+      padding: 25px;
+      background: var(--paper);
+      color: var(--ink);
+      transform: translateX(105%);
+      transition: transform .25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[dir="rtl"] .cart-panel { transform: translateX(-105%); }
+    .cart-panel.open { transform: translateX(0) !important; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .cart-header h2 { font-weight: 500; margin: 0; font-size: 23px; }
+    .cart-items { flex: 1; overflow: auto; padding-block: 12px; }
+    .cart-item { display: grid; grid-template-columns: 75px 1fr auto; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .cart-item img { width: 75px; height: 85px; object-fit: cover; }
+    .cart-item-name { font-size: 13px; }
+    .cart-item-price { font-size: 12px; color: var(--muted); margin-top: 8px; direction: ltr; text-align: start; }
+    .quantity { display: flex; gap: 9px; align-items: center; margin-top: 9px; font-size: 12px; }
+    .quantity button { border: 1px solid var(--line); background: transparent; color: var(--ink); width: 24px; height: 24px; }
+    .remove-btn { border: 0; background: transparent; color: var(--muted); }
+    .cart-footer { border-top: 1px solid var(--line); padding-top: 18px; }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 15px; }
+    .cart-footer .primary-btn { width: 100%; }
+    .cart-empty { text-align: center; color: var(--muted); padding: 40px 0; line-height: 2; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      place-items: center;
+      padding: 15px;
+      background: #0008;
+    }
+
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(490px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 25px;
+    }
+
+    .modal-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-heading h2 { font-size: 23px; font-weight: 500; }
+    .checkout-form { display: grid; gap: 13px; }
+    .checkout-form label { display: grid; gap: 6px; font-size: 12px; }
+    .checkout-form input, .checkout-form select, .checkout-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 0;
+    }
+
+    .checkout-note { color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .toast {
+      position: fixed;
+      z-index: 60;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 13px 20px;
+      font-size: 12px;
+      transition: .2s;
+      width: max-content;
+      max-width: 90%;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .brand-name { font-size: 23px; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 30px; }
+      .hero-copy { order: 1; }
+      .hero-image { order: 0; height: 350px; }
+      .hero h1 { margin: 14px 0; font-size: 42px; }
+      .hero-description { font-size: 14px; }
+      .benefits { grid-template-columns: 1fr; gap: 22px; }
+      .benefit { text-align: start; }
+      .section { padding: 55px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .filters { align-items: stretch; }
+      .search-box { width: 100%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+      .product-name { font-size: 14px; }
+      .product-bottom { align-items: start; flex-direction: column; }
+      .add-btn { width: 100%; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 270px; height: 270px; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 360px) {
+      .container { width: 94%; }
+      .nav-actions { gap: 4px; }
+      .icon-btn { min-width: 34px; height: 34px; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement" id="announcement"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="CASA FORM home">
+        <div class="brand-name">CASA FORM</div>
+        <div class="brand-sub">OBJECTS FOR LIVING</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#shop" data-i18n="navShop"></a>
+        <a href="#story" data-i18n="navStory"></a>
+        <a href="#footer" data-i18n="navContact"></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn language-btn" id="languageBtn" aria-label="Change language">EN</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Change theme">☾</button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+          ♧ <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="heroEyebrow"></div>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-description" data-i18n="heroDescription"></p>
+        <a class="primary-btn" href="#shop">
+          <span data-i18n="heroButton"></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+          alt="Elegant contemporary living room"
+        >
+        <div class="hero-image-label" data-i18n="heroImageLabel"></div>
+      </div>
+    </section>
+
+    <section class="container benefits" aria-label="Store benefits">
+      <div class="benefit">
+        <strong data-i18n="benefit1Title"></strong>
+        <span data-i18n="benefit1Desc"></span>
+      </div>
+      <div class="benefit">
+        <strong data-i18n="benefit2Title"></strong>
+        <span data-i18n="benefit2Desc"></span>
+      </div>
+      <div class="benefit">
+        <strong data-i18n="benefit3Title"></strong>
+        <span data-i18n="benefit3Desc"></span>
+      </div>
+    </section>
+
+    <section class="container section" id="shop">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" data-i18n="collectionEyebrow"></div>
+          <h2 data-i18n="collectionTitle"></h2>
+        </div>
+        <p data-i18n="collectionDescription"></p>
+      </div>
+
+      <div class="filters">
+        <div class="category-list" id="categoryList"></div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder">
+        </label>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="container section" id="story">
+      <div class="story">
+        <div class="story-image">
+          <img
+            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+            alt="Warm, considered home interior"
+            loading="lazy"
+          >
+        </div>
+        <div class="story-content">
+          <div class="eyebrow" data-i18n="storyEyebrow"></div>
+          <h2 data-i18n="storyTitle"></h2>
+          <p data-i18n="storyDescription"></p>
+          <a class="secondary-btn" href="#shop" data-i18n="storyButton"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#">
+            <div class="brand-name">CASA FORM</div>
+            <div class="brand-sub">OBJECTS FOR LIVING</div>
+          </a>
+          <p class="footer-note" data-i18n="footerDescription"></p>
+        </div>
+        <div class="footer-links">
+          <a href="#shop" data-i18n="navShop"></a>
+          <a href="#story" data-i18n="navStory"></a>
+          <a href="mailto:hello@casaform.example" data-i18n="navContact"></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> CASA FORM</span>
+        <span data-i18n="footerDemo"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2 data-i18n="cartTitle"></h2>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span data-i18n="totalLabel"></span>
+        <strong id="cartTotal"></strong>
+      </div>
+      <button class="primary-btn" id="checkoutBtn" data-i18n="checkoutButton"></button>
+      <p class="checkout-note" data-i18n="demoNotice"></p>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-heading">
+        <h2 id="checkoutTitle" data-i18n="checkoutTitle"></h2>
+        <button class="icon-btn" id="closeCheckout" aria-label="Close">×</button>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <label>
+          <span data-i18n="nameLabel"></span>
+          <input name="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label>
+          <span data-i18n="phoneLabel"></span>
+          <input name="phone" type="tel" required maxlength="25" autocomplete="tel">
+        </label>
+        <label>
+          <span data-i18n="cityLabel"></span>
+          <input name="city" required maxlength="80" autocomplete="address-level2">
+        </label>
+        <label>
+          <span data-i18n="addressLabel"></span>
+          <textarea name="address" required maxlength="300" rows="2"></textarea>
+        </label>
+        <label>
+          <span data-i18n="paymentLabel"></span>
+          <select name="payment">
+            <option value="cod" data-i18n="paymentCOD"></option>
+            <option value="transfer" data-i18n="paymentTransfer"></option>
+          </select>
+        </label>
+        <div class="total-row">
+          <span data-i18n="totalLabel"></span>
+          <strong id="checkoutTotal"></strong>
+        </div>
+        <p class="checkout-note" data-i18n="checkoutDisclaimer"></p>
+        <button class="primary-btn" type="submit" data-i18n="placeOrder"></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const translations = {
+      ar: {
+        announcement: "قطع مختارة بعناية لمساحات أكثر هدوءًا",
+        navShop: "المتجر",
+        navStory: "حكايتنا",
+        navContact: "تواصل معنا",
+        heroEyebrow: "تصميم يعيش معك",
+        heroTitle: "جمالٌ هادئ.<br><em>مساحة تشبهك.</em>",
+        heroDescription: "أثاث وقطع ديكور مختارة لتمنح منزلك توازنًا بين البساطة والدفء، وتفاصيل تبقى جميلة مع الوقت.",
+        heroButton: "اكتشفي المجموعة",
+        heroImageLabel: "مجموعة المنزل — 2026",
+        benefit1Title: "اختيارات مدروسة",
+        benefit1Desc: "قطع منتقاة للجمال والاستخدام اليومي",
+        benefit2Title: "تصميم يدوم",
+        benefit2Desc: "بساطة تتجاوز المواسم والاتجاهات",
+        benefit3Title: "تجربة محلية",
+        benefit3Desc: "خيارات طلب مناسبة للسوق اليمني",
+        collectionEyebrow: "المجموعة الحالية",
+        collectionTitle: "قطع تستحق مكانها",
+        collectionDescription: "أشياء عملية، وخامات هادئة، وتفاصيل تصنع الفرق.",
+        searchPlaceholder: "ابحثي عن قطعة...",
+        catAll: "الكل",
+        catFurniture: "الأثاث",
+        catLighting: "الإضاءة",
+        catDecor: "الديكور",
+        catTextiles: "المنسوجات",
+        addToCart: "أضيفي للسلة",
+        added: "أُضيفت القطعة إلى السلة",
+        favoriteAdded: "أُضيفت إلى المفضلة",
+        favoriteRemoved: "أُزيلت من المفضلة",
+        newTag: "جديد",
+        storyEyebrow: "فلسفة CASA FORM",
+        storyTitle: "ليس المزيد هو الأفضل دائمًا.",
+        storyDescription: "نؤمن أن المنزل الجميل لا يحتاج إلى ازدحام الأشياء. نختار قطعًا تمنح المكان شخصية، وتترك مساحة للضوء والراحة والحياة اليومية.",
+        storyButton: "تصفحي القطع",
+        footerDescription: "أشياء مختارة للحياة اليومية. تصميم هادئ، وقطع تمنح المساحة معنى.",
+        footerDemo: "نسخة تجريبية — لا تتم معالجة المدفوعات الحقيقية",
+        cartTitle: "سلة التسوق",
+        totalLabel: "الإجمالي",
+        checkoutButton: "متابعة الطلب",
+        demoNotice: "هذه نسخة تجريبية. لن يُرسل الطلب إلى متجر حقيقي.",
+        emptyCart: "سلتك فارغة حاليًا.",
+        remove: "إزالة",
+        checkoutTitle: "تفاصيل الطلب",
+        nameLabel: "الاسم الكامل",
+        phoneLabel: "رقم الهاتف",
+        cityLabel: "المدينة",
+        addressLabel: "العنوان بالتفصيل",
+        paymentLabel: "طريقة الدفع",
+        paymentCOD: "الدفع عند الاستلام (تجريبي)",
+        paymentTransfer: "تحويل يدوي (تجريبي)",
+        checkoutDisclaimer: "لا يُرسل هذا النموذج بياناتك إلى خادم. سيُحفظ الطلب التجريبي في هذا المتصفح فقط.",
+        placeOrder: "إنشاء طلب تجريبي",
+        orderSuccess: "تم إنشاء الطلب التجريبي على هذا الجهاز فقط.",
+        noProducts: "لم نجد قطعًا تطابق بحثك.",
+        categoryFurniture: "أثاث",
+        categoryLighting: "إضاءة",
+        categoryDecor: "ديكور",
+        categoryTextiles: "منسوجات",
+        priceLabel: "السعر",
+        quantityLabel: "الكمية",
+        darkMode: "الوضع الداكن",
+        lightMode: "الوضع الفاتح"
+      },
+
+      en: {
+        announcement: "Thoughtfully selected pieces for calmer spaces",
+        navShop: "Shop",
+        navStory: "Our story",
+        navContact: "Contact",
+        heroEyebrow: "Designed to live with",
+        heroTitle: "Quiet beauty.<br><em>A space of your own.</em>",
+        heroDescription: "Furniture and home objects chosen to balance simplicity with warmth, with details that feel right for years to come.",
+        heroButton: "Explore the collection",
+        heroImageLabel: "The home collection — 2026",
+        benefit1Title: "Thoughtful selection",
+        benefit1Desc: "Pieces chosen for beauty and everyday use",
+        benefit2Title: "Design that lasts",
+        benefit2Desc: "Simplicity beyond seasons and trends",
+        benefit3Title: "Local experience",
+        benefit3Desc: "Ordering options designed for Yemen",
+        collectionEyebrow: "The current collection",
+        collectionTitle: "Pieces worth keeping",
+        collectionDescription: "Useful objects, quiet materials, meaningful details.",
+        searchPlaceholder: "Search the collection...",
+        catAll: "All",
+        catFurniture: "Furniture",
+        catLighting: "Lighting",
+        catDecor: "Decor",
+        catTextiles: "Textiles",
+        addToCart: "Add to bag",
+        added: "Added to your bag",
+        favoriteAdded: "Added to favorites",
+        favoriteRemoved: "Removed from favorites",
+        newTag: "New",
+        storyEyebrow: "The CASA FORM philosophy",
+        storyTitle: "More is not always better.",
+        storyDescription: "A beautiful home does not need to be crowded. We choose pieces that give a room character while leaving space for light, comfort and everyday life.",
+        storyButton: "Explore the pieces",
+        footerDescription: "Objects for everyday living. Quiet design and pieces that give a space meaning.",
+        footerDemo: "Demo store — no real payments are processed",
+        cartTitle: "Your bag",
+        totalLabel: "Total",
+        checkoutButton: "Continue to checkout",
+        demoNotice: "This is a demo. Your order will not reach a real store.",
+        emptyCart: "Your bag is currently empty.",
+        remove: "Remove",
+        checkoutTitle: "Order details",
+        nameLabel: "Full name",
+        phoneLabel: "Phone number",
+        cityLabel: "City",
+        addressLabel: "Full address",
+        paymentLabel: "Payment method",
+        paymentCOD: "Cash on delivery (demo)",
+        paymentTransfer: "Manual transfer (demo)",
+        checkoutDisclaimer: "This form does not send your information to a server. Demo orders are stored only in this browser.",
+        placeOrder: "Create demo order",
+        orderSuccess: "Demo order saved on this device only.",
+        noProducts: "No pieces match your search.",
+        categoryFurniture: "Furniture",
+        categoryLighting: "Lighting",
+        categoryDecor: "Decor",
+        categoryTextiles: "Textiles",
+        priceLabel: "Price",
+        quantityLabel: "Quantity",
+        darkMode: "Dark mode",
+        lightMode: "Light mode"
+      }
+    };
+
+    const products = [
+      { id: 1, category: "furniture", name: { ar: "كرسي بلوط هادئ", en: "Oak Lounge Chair" }, price: 38500, image: "photo-1503602642458-232111445657", tag: true },
+      { id: 2, category: "lighting", name: { ar: "مصباح الطاولة", en: "Table Lamp" }, price: 18500, image: "photo-1507473885765-e6ed057f782c", tag: false },
+      { id: 3, category: "decor", name: { ar: "مزهرية سيراميك", en: "Ceramic Vase" }, price: 8500, image: "photo-1578500494198-246f612d3b3d", tag: true },
+      { id: 4, category: "furniture", name: { ar: "طاولة جانبية", en: "Side Table" }, price: 24500, image: "photo-1499933374294-4584851497cc", tag: false },
+      { id: 5, category: "textiles", name: { ar: "وسادة بلون الرمل", en: "Sand Cushion" }, price: 6500, image: "photo-1584100936595-c0654b55a2e2", tag: false },
+      { id: 6, category: "decor", name: { ar: "وعاء حجري", en: "Stoneware Bowl" }, price: 7500, image: "photo-1578749556568-bc2c40e68b61", tag: false },
+      { id: 7, category: "lighting", name: { ar: "مصباح أرضي", en: "Floor Lamp" }, price: 32500, image: "photo-1507473885765-e6ed057f782c", tag: false },
+      { id: 8, category: "textiles", name: { ar: "غطاء قطني", en: "Cotton Throw" }, price: 12000, image: "photo-1600369671236-e74521d4b6ad", tag: false },
+      { id: 9, category: "furniture", name: { ar: "مقعد خشبي", en: "Wooden Stool" }, price: 16500, image: "photo-1598300056393-4aac492f4344", tag: false }
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+    const state = {
+      lang: readStorage("casa-single-lang", "ar"),
+      dark: readStorage("casa-single-theme", "light") === "dark",
+      category: "all",
+      search: "",
+      cart: readJSON("casa-single-cart", []),
+      favorites: readJSON("casa-single-favorites", [])
+    };
+
+    function readStorage(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; }
+      catch { return fallback; }
+    }
+
+    function readJSON(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : fallback;
+      } catch { return fallback; }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("casa-single-cart", JSON.stringify(state.cart));
+        localStorage.setItem("casa-single-favorites", JSON.stringify(state.favorites));
+        localStorage.setItem("casa-single-lang", state.lang);
+        localStorage.setItem("casa-single-theme", state.dark ? "dark" : "light");
+      } catch {
+        showToast(state.lang === "ar" ? "تعذر حفظ التغييرات في المتصفح." : "Could not save changes in this browser.");
+      }
+    }
+
+    function t(key) {
+      return translations[state.lang][key] ?? translations.en[key] ?? key;
+    }
+
+    function money(amount) {
+      const formatted = new Intl.NumberFormat(state.lang === "ar" ? "ar-YE" : "en-US", {
+        maximumFractionDigits: 0
+      }).format(amount);
+      return state.lang === "ar" ? `${formatted} ر.ي` : `YER ${formatted}`;
+    }
+
+    function imageURL(photoId, width = 650) {
+      return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=80`;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.body.classList.toggle("dark", state.dark);
+      document.title = "CASA FORM — Objects for Living";
+      $("#announcement").textContent = t("announcement");
+      $("#heroTitle").innerHTML = t("heroTitle");
+      $("#languageBtn").textContent = state.lang === "ar" ? "EN" : "عربي";
+      $("#themeBtn").textContent = state.dark ? "☀" : "☾";
+      $("#themeBtn").title = state.dark ? t("lightMode") : t("darkMode");
+      $("#themeBtn").setAttribute("aria-label", $("#themeBtn").title);
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = t(element.dataset.i18n);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+      });
+
+      renderCategories();
+      renderProducts();
+      renderCart();
+    }
+
+    const categories = [
+      ["all", "catAll"],
+      ["furniture", "catFurniture"],
+      ["lighting", "catLighting"],
+      ["decor", "catDecor"],
+      ["textiles", "catTextiles"]
+    ];
+
+    function renderCategories() {
+      $("#categoryList").innerHTML = categories.map(([value, label]) => `
+        <button class="category-btn ${state.category === value ? "active" : ""}"
+          data-category="${value}" aria-pressed="${state.category === value}">
+          ${t(label)}
+        </button>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const query = state.search.trim().toLocaleLowerCase();
+      const filtered = products.filter((product) => {
+        const matchesCategory = state.category === "all" || product.category === state.category;
+        const name = product.name[state.lang].toLocaleLowerCase();
+        const matchesSearch = !query || name.includes(query) ||
+          product.name.en.toLocaleLowerCase().includes(query) ||
+          product.name.ar.includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        $("#productGrid").innerHTML = `<div class="empty-state">${t("noProducts")}</div>`;
+        return;
+      }
+
+      $("#productGrid").innerHTML = filtered.map((product) => {
+        const favorite = state.favorites.includes(product.id);
+        const categoryName = t("category" + product.category[0].toUpperCase() + product.category.slice(1));
+
+        return `
+          <article class="product-card">
+            <div class="product-image">
+              <img src="${imageURL(product.image)}"
+                alt="${product.name[state.lang]}" loading="lazy">
+              ${product.tag ? `<span class="product-tag">${t("newTag")}</span>` : ""}
+              <button class="favorite-btn ${favorite ? "active" : ""}"
+                data-favorite="${product.id}"
+                aria-label="${favorite ? t("favoriteRemoved") : t("favoriteAdded")}"
+                aria-pressed="${favorite}">${favorite ? "♥" : "♡"}</button>
+            </div>
+            <div class="product-info">
+              <div class="product-category">${categoryName}</div>
+              <h3 class="product-name">${product.name[state.lang]}</h3>
+              <div class="product-bottom">
+                <span class="product-price">${money(product.price)}</span>
+                <button class="add-btn" data-add="${product.id}">${t("addToCart")} +</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const item = state.cart.find((entry) => entry.id === id);
+      if (item) item.quantity = Math.min(item.quantity + 1, 99);
+      else state.cart.push({ id, quantity: 1 });
+      saveState();
+      renderCart();
+      showToast(t("added"));
+    }
+
+    function renderCart() {
+      const validCart = state.cart.filter((entry) =>
+        products.some((product) => product.id === entry.id) &&
+        Number.isInteger(entry.quantity) && entry.quantity > 0
+      );
+      state.cart = validCart;
+
+      const count = state.cart.reduce((sum, entry) => sum + entry.quantity, 0);
+      const total = state.cart.reduce((sum, entry) => {
+        const product = products.find((p) => p.id === entry.id);
+        return sum + (product ? product.price * entry.quantity : 0);
+      }, 0);
+
+      $("#cartCount").textContent = count;
+      $("#cartTotal").textContent = money(total);
+      $("#checkoutTotal").textContent = money(total);
+      $("#checkoutBtn").disabled = count === 0;
+      $("#checkoutBtn").style.opacity = count === 0 ? ".5" : "1";
+
+      if (!state.cart.length) {
+        $("#cartItems").innerHTML = `<div class="cart-empty">${t("emptyCart")}</div>`;
+      } else {
+        $("#cartItems").innerHTML = state.cart.map((entry) => {
+          const product = products.find((p) => p.id === entry.id);
+          if (!product) return "";
+          return `
+            <div class="cart-item">
+              <img src="${imageURL(product.image, 200)}" alt="">
+              <div>
+                <div class="cart-item-name">${product.name[state.lang]}</div>
+                <div class="cart-item-price">${money(product.price * entry.quantity)}</div>
+                <div class="quantity">
+                  <button data-quantity="${product.id}" data-change="-1" aria-label="−">−</button>
+                  <span>${entry.quantity}</span>
+                  <button data-quantity="${product.id}" data-change="1" aria-label="+">+</button>
+                </div>
+              </div>
+              <button class="remove-btn" data-remove="${product.id}" aria-label="${t("remove")}">×</button>
+            </div>
+          `;
+        }).join("");
+      }
+      saveState();
+    }
+
+    function showCart(open) {
+      $("#overlay").classList.toggle("open", open);
+      $("#cartPanel").classList.toggle("open", open);
+      $("#cartPanel").setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function openCheckout() {
+      if (!state.cart.length) return;
+      $("#checkoutTotal").textContent = $("#cartTotal").textContent;
+      $("#checkoutBackdrop").classList.add("open");
+    }
+
+    function closeCheckout() {
+      $("#checkoutBackdrop").classList.remove("open");
+    }
+
+    $("#languageBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      saveState();
+      applyTranslations();
+    });
+
+    $("#themeBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      applyTranslations();
+    });
+
+    $("#categoryList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+
+    $("#searchInput").addEventListener("input", (event) => {
+      state.search = event.target.value;
+      renderProducts();
+    });
+
+    $("#productGrid").addEventListener("click", (event) => {
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) {
+        addToCart(Number(addButton.dataset.add));
+        return;
+      }
+
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        const id = Number(favoriteButton.dataset.favorite);
+        if (state.favorites.includes(id)) {
+          state.favorites = state.favorites.filter((favoriteId) => favoriteId !== id);
+          showToast(t("favoriteRemoved"));
+        } else {
+          state.favorites.push(id);
+          showToast(t("favoriteAdded"));
+        }
+        saveState();
+        renderProducts();
+      }
+    });
+
+    $("#cartItems").addEventListener("click", (event) => {
+      const removeButton = event.target.closest("[data-remove]");
+      if (removeButton) {
+        state.cart = state.cart.filter((entry) => entry.id !== Number(removeButton.dataset.remove));
+        renderCart();
+        return;
+      }
+
+      const quantityButton = event.target.closest("[data-quantity]");
+      if (quantityButton) {
+        const id = Number(quantityButton.dataset.quantity);
+        const change = Number(quantityButton.dataset.change);
+        const item = state.cart.find((entry) => entry.id === id);
+        if (!item) return;
+        item.quantity += change;
+        if (item.quantity <= 0) state.cart = state.cart.filter((entry) => entry.id !== id);
+        if (item.quantity > 99) item.quantity = 99;
+        renderCart();
+      }
+    });
+
+    $("#cartBtn").addEventListener("click", () => showCart(true));
+    $("#closeCart").addEventListener("click", () => showCart(false));
+    $("#overlay").addEventListener("click", () => showCart(false));
+    $("#checkoutBtn").addEventListener("click", openCheckout);
+    $("#closeCheckout").addEventListener("click", closeCheckout);
+
+    $("#checkoutBackdrop").addEventListener("click", (event) => {
+      if (event.target === $("#checkoutBackdrop")) closeCheckout();
+    });
+
+    $("#checkoutForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!state.cart.length) return;
+
+      const formData = new FormData(event.currentTarget);
+      const order = {
+        reference: "CF-" + Date.now().toString().slice(-8),
+        createdAt: new Date().toISOString(),
+        customer: {
+          name: String(formData.get("name") || "").trim(),
+          phone: String(formData.get("phone") || "").trim(),
+          city: String(formData.get("city") || "").trim(),
+          address: String(formData.get("address") || "").trim()
+        },
+        payment: formData.get("payment") === "transfer" ? "transfer" : "cod",
+        items: state.cart.map((entry) => {
+          const product = products.find((p) => p.id === entry.id);
+          return { id: entry.id, quantity: entry.quantity, price: product.price };
+        }),
+        total: state.cart.reduce((sum, entry) => {
+          const product = products.find((p) => p.id === entry.id);
+          return sum + product.price * entry.quantity;
+        }, 0)
+      };
+
+      // Demo only: the order stays in this browser and is not sent to a store.
+      try {
+        const previous = readJSON("casa-single-demo-orders", []);
+        previous.push(order);
+        localStorage.setItem("casa-single-demo-orders", JSON.stringify(previous));
+      } catch {
+        showToast(state.lang === "ar" ? "تعذر حفظ الطلب التجريبي." : "Could not save the demo order.");
+        return;
+      }
+
+      state.cart = [];
+      saveState();
+      renderCart();
+      event.currentTarget.reset();
+      closeCheckout();
+      showCart(false);
+      showToast(t("orderSuccess"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        showCart(false);
+        closeCheckout();
+      }
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+    applyTranslations();
+  </script>
+</body>
 </html>
